@@ -1,0 +1,25 @@
+test_budget_three_truncates_one_token (test_example.ContractTests.test_budget_three_truncates_one_token) ... ok
+test_empty_input_retains_none (test_example.ContractTests.test_empty_input_retains_none) ... ok
+test_negative_budget_rejected (test_example.ContractTests.test_negative_budget_rejected) ... ok
+test_tokenizer_is_labelled_as_approximation (test_example.ContractTests.test_tokenizer_is_labelled_as_approximation) ... ok
+test_every_request_gets_an_outcome (test_example.FailureAndRecovery.test_every_request_gets_an_outcome) ... ok
+test_failure_does_not_change_later_results (test_example.FailureAndRecovery.test_failure_does_not_change_later_results) ... ok
+test_invalid_requests_are_reported_with_reason (test_example.FailureAndRecovery.test_invalid_requests_are_reported_with_reason) ... ok
+test_next_valid_request_recovers (test_example.FailureAndRecovery.test_next_valid_request_recovers) ... ok
+test_missing_text (test_example.FailureCases.test_missing_text) ... ok
+test_non_int_budget (test_example.FailureCases.test_non_int_budget) ... ok
+test_non_string_text (test_example.FailureCases.test_non_string_text) ... ok
+test_preflight_error_is_a_value_error (test_example.FailureCases.test_preflight_error_is_a_value_error) ... ok
+test_cli_runs_in_fresh_process (test_example.FreshProcessTest.test_cli_runs_in_fresh_process) ... ok
+test_budget_zero_removes_everything (test_example.NormalAndBoundaryCases.test_budget_zero_removes_everything) ... ok
+test_exactly_at_budget_is_not_truncated (test_example.NormalAndBoundaryCases.test_exactly_at_budget_is_not_truncated) ... ok
+test_extra_whitespace_is_not_a_token (test_example.NormalAndBoundaryCases.test_extra_whitespace_is_not_a_token) ... ok
+test_retained_plus_removed_equals_total (test_example.NormalAndBoundaryCases.test_retained_plus_removed_equals_total) ... ok
+test_text_within_budget_is_untouched (test_example.NormalAndBoundaryCases.test_text_within_budget_is_untouched) ... ok
+test_whitespace_only_counts_as_empty (test_example.NormalAndBoundaryCases.test_whitespace_only_counts_as_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.033s
+
+OK
+exit_code: 0

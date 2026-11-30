@@ -56,6 +56,15 @@ Continue your learning in the following notebooks:
 * [Text Representation with PyTorch](TextRepresentationPyTorch.ipynb)
 * [Text Representation with TensorFlow](TextRepresentationTF.ipynb)
 
+### Applied lab: token-budget preflight
+
+[R38-T048: token-budget preflight](applied-labs/r38-t048/README.md) splits text into whitespace tokens and checks the count against a budget. It reports which tokens were retained and how many were removed, rejects invalid requests (a negative budget or missing text), and shows a batch recovering on the next valid request.
+
+- **Prerequisites:** Python 3 standard library only.
+- **Run it:** `python3 -m unittest discover -s lessons/5-NLP/13-TextRep/applied-labs/r38-t048 -p "test_*.py"`
+- **Fixture:** budget 3 with `"one two three four"` retains `[one, two, three]` and removes 1 token; empty input retains none; a negative budget is rejected.
+- **Scope:** the whitespace tokenizer is a **teaching approximation, not any real model's tokenizer**, so its counts do not predict real model limits.
+
 ## Conclusion
 
 So far, we have studied techniques that can add frequency weight to different words. They are, however, unable to represent meaning or order. As the famous linguist J. R. Firth said in 1935, "The complete meaning of a word is always contextual, and no study of meaning apart from context can be taken seriously." We will learn later in the course how to capture contextual information from text using language modeling.

@@ -1,0 +1,88 @@
+{
+  "tokenizer": "whitespace split (teaching approximation, not a real model tokenizer)",
+  "cases": [
+    {
+      "text": "one two three four",
+      "budget": 3,
+      "expected": {
+        "retained": [
+          "one",
+          "two",
+          "three"
+        ],
+        "removed_count": 1,
+        "truncated": true
+      },
+      "actual": {
+        "retained": [
+          "one",
+          "two",
+          "three"
+        ],
+        "removed_count": 1,
+        "truncated": true
+      },
+      "pass": true
+    },
+    {
+      "text": "",
+      "budget": 3,
+      "expected": {
+        "retained": [],
+        "removed_count": 0,
+        "truncated": false
+      },
+      "actual": {
+        "retained": [],
+        "removed_count": 0,
+        "truncated": false
+      },
+      "pass": true
+    },
+    {
+      "text": "one two three four",
+      "budget": -1,
+      "expected": "rejected",
+      "actual": {
+        "rejected": "budget must be >= 0, got -1"
+      },
+      "pass": true
+    },
+    {
+      "text": null,
+      "budget": 3,
+      "expected": "rejected",
+      "actual": {
+        "rejected": "text is missing (None)"
+      },
+      "pass": true
+    },
+    {
+      "text": "alpha beta",
+      "budget": 3,
+      "expected": {
+        "retained": [
+          "alpha",
+          "beta"
+        ],
+        "removed_count": 0,
+        "truncated": false
+      },
+      "actual": {
+        "retained": [
+          "alpha",
+          "beta"
+        ],
+        "removed_count": 0,
+        "truncated": false
+      },
+      "pass": true
+    }
+  ],
+  "recovery_batch": [
+    "retained=['one', 'two', 'three'] removed=1 total=4 truncated=True",
+    "REJECTED: budget must be >= 0, got -1",
+    "REJECTED: text is missing (None)",
+    "retained=['alpha', 'beta'] removed=0 total=2 truncated=False"
+  ]
+}

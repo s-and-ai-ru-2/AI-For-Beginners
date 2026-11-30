@@ -1,0 +1,15 @@
+Mutation: expect budget 3 on 'one two three four' to remove 2 tokens (wrong; the right answer is 1)
+24:        self.assertEqual(r.removed_count, 2)
+FAIL: test_budget_three_truncates_one_token (test_example.ContractTests.test_budget_three_truncates_one_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cr/fkrh4bjn0xd_4f44q3dt87q00000gn/T/tmp.UVoiQAqKpe/test_example.py", line 24, in test_budget_three_truncates_one_token
+    self.assertEqual(r.removed_count, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.033s
+
+FAILED (failures=1)
+exit_code: 1
