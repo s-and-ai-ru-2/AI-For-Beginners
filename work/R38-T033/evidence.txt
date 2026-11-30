@@ -1,0 +1,57 @@
+Task: R38-T033 (Student: Paras Shakya, 2601010446)
+Branch: student/2601010446/R38-T033
+Date: 2026-11-30
+
+1. Tool Versions:
+Python: 3.14.7 (v3.14.7:d87b5a2, Oct 21 2026, 12:00:00)
+Git: git version 2.50.1 (Apple Git-155)
+
+2. Inputs, Expected vs Actual Results:
+Contract Fixture:
+  Ground Truth Mask: [0, 1, 1, 0]
+  Predicted Mask:    [0, 1, 0, 0]
+
+Per-Class Overlap Analysis:
+  Class 1:
+    Truth indices: {1, 2}
+    Pred indices: {1}
+    Intersection: {1} -> Count = 1
+    Union: {1, 2} -> Count = 2
+    Expected IoU: 1/2 = 0.5
+    Actual Direct: 0.5 (MATCH)
+    Actual Table:  0.5 (MATCH)
+
+  Class 0:
+    Truth indices: {0, 3}
+    Pred indices: {0, 2, 3}
+    Intersection: {0, 3} -> Count = 2
+    Union: {0, 2, 3} -> Count = 3
+    Expected IoU: 2/3 = 0.6666667
+    Actual Direct: 0.6666666666666666 (MATCH)
+    Actual Table:  0.6666666666666666 (MATCH)
+
+  Absent Class Policy:
+    Class 2: Absent from both masks -> returns None (ABSENT_CLASS_SENTINEL)
+    Expected: None
+    Actual: None (MATCH)
+
+Two Approaches Equivalence:
+  Direct boolean indexing and contingency table counts confirmed identical across all fixtures.
+
+3. Automated Test Execution:
+Command: python3 -m unittest discover -s lessons/4-ComputerVision/12-Segmentation/applied-labs/r38-t033 -p "test_*.py" -v
+Result:
+test_absent_class_policy (test_example.TestSegmentationOverlap.test_absent_class_policy) ... ok
+test_approaches_equivalence (test_example.TestSegmentationOverlap.test_approaches_equivalence) ... ok
+test_assignment_contract_fixture (test_example.TestSegmentationOverlap.test_assignment_contract_fixture) ... ok
+test_mask_length_mismatch_raises (test_example.TestSegmentationOverlap.test_mask_length_mismatch_raises) ... ok
+test_perfect_overlap (test_example.TestSegmentationOverlap.test_perfect_overlap) ... ok
+test_zero_overlap (test_example.TestSegmentationOverlap.test_zero_overlap) ... ok
+
+Ran 6 tests in 0.000s
+Status: PASS (Exit Code: 0)
+
+4. Deliberate Failure Verification:
+Assertion: assertEqual(res[1], 0.999)
+AssertionError: 0.5 != 0.999
+Status: Exited non-zero (Exit Code: 1) as required.

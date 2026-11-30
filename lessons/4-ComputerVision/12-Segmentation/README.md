@@ -61,6 +61,21 @@ Body segmentation is just one of the common tasks that we can do with images of 
 
 This [wikipedia article](https://wikipedia.org/wiki/Image_segmentation) offers a good overview of the various applications of this technique. Learn more on your own about the subdomains of Instance segmentation and Panoptic segmentation in this field of inquiry.
 
+## Applied Lab: Segmentation-Mask Overlap (R38-T033)
+
+For a self-contained local example illustrating per-class IoU evaluation and comparing two computational approaches with absent-class handling, see [Applied Lab: Segmentation-Mask Overlap](applied-labs/r38-t033/README.md).
+
+- **Contract & Fixture**:
+  - Ground truth: `[0, 1, 1, 0]`, Prediction: `[0, 1, 0, 0]`
+  - Class 1 IoU = $1/2$ ($0.5$), Class 0 IoU = $2/3$ ($0.667$)
+  - Absent classes evaluate to documented sentinel (`None`).
+- **Invocation**:
+  ```bash
+  python3 -m unittest discover -s lessons/4-ComputerVision/12-Segmentation/applied-labs/r38-t033 -p "test_*.py"
+  ```
+*(Note: Pure Python standard library example; simulation for conceptual understanding).*
+
 ## [Assignment](lab/README.md)
+
 
 In this lab, try **human body segmentation** using [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) from Kaggle.
