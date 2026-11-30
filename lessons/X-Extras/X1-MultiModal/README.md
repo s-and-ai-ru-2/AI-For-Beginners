@@ -32,6 +32,22 @@ We can also do the opposite. If we have a collection of images, we can pass this
 
 Open the [Clip.ipynb](Clip.ipynb) notebook to see CLIP in action.
 
+## Applied lab — Binary classification evaluation
+
+Read the [lab guide](applied-labs/r38-t044/README.md). The multimodal lesson demonstrates image classification with CLIP. This lab evaluates fixed binary labels so you can see how the metrics are calculated. The labels are made up for the exercise, and the lab runs without loading CLIP or processing images.
+
+From the repository root, run the example with Python 3.
+
+```bash
+python3 lessons/X-Extras/X1-MultiModal/applied-labs/r38-t044/example.py
+```
+
+Expected output
+
+```json
+{"TP":1,"FN":1,"FP":1,"TN":1,"precision":0.5,"recall":0.5}
+```
+
 ## Image Generation with VQGAN+ CLIP
 
 CLIP can also be used for **image generation** from a text prompt. In order to do this, we need a **generator model** that will be able to generate images based on some vector input. One of such models is called [VQGAN](https://compvis.github.io/taming-transformers/) (Vector-Quantized GAN).
