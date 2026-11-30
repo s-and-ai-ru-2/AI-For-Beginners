@@ -95,3 +95,18 @@ For reference, read more about autoencoders in these resources:
 ## Assignment
 
 At the end of [this notebook using TensorFlow](AutoencodersTF.ipynb), you will find a 'task' - use this as your assignment.
+
+## Applied Lab: Tensor-Shape Contract
+
+This applied lab demonstrates how to validate a small synthetic image batch and normalize pixel values from the range 0–255 to 0–1 without changing its N × H × W shape.
+
+**Topics covered:**
+- Image batch dimensions
+- Pixel validation
+- Pixel normalization
+- Shape preservation
+- Comparison of three input sizes
+
+[Open the R38-T059 Applied Lab](applied-labs/r38-t059/README.md)
+
+**Scope and limitations:** This is a local simulation using synthetic data. It demonstrates preprocessing only, not an actual autoencoder, model training, or image reconstruction performance.
