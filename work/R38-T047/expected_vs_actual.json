@@ -1,0 +1,132 @@
+{
+  "contract": [
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass": true
+    },
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "questions": {
+    "Q1_predict": {
+      "input": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "expected": 0.96,
+      "actual": 0.96
+    },
+    "Q2_diagnose": {
+      "input": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          -0.1,
+          0.4
+        ]
+      ],
+      "expected": {
+        "naive": "ZeroDivisionError",
+        "fixed": null
+      },
+      "actual": {
+        "naive": "ZeroDivisionError: division by zero",
+        "fixed": null
+      }
+    },
+    "Q3_policy": {
+      "query": [
+        1.0,
+        0.0
+      ],
+      "table": {
+        "opposite": [
+          -1.0,
+          0.0
+        ],
+        "padding": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "skip": [
+          "opposite",
+          -1.0
+        ],
+        "score_zero": [
+          "padding",
+          0.0
+        ],
+        "raise": "ValueError"
+      },
+      "actual": {
+        "skip": [
+          "opposite",
+          -1.0
+        ],
+        "score_zero": [
+          "padding",
+          0.0
+        ],
+        "raise": "ValueError: similarity with 'padding' is undefined (zero vector)"
+      }
+    }
+  }
+}

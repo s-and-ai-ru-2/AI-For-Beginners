@@ -1,0 +1,26 @@
+test_identical_vectors_give_one (test_example.ContractTests.test_identical_vectors_give_one) ... ok
+test_orthogonal_vectors_give_zero (test_example.ContractTests.test_orthogonal_vectors_give_zero) ... ok
+test_zero_vector_returns_sentinel (test_example.ContractTests.test_zero_vector_returns_sentinel) ... ok
+test_bad_inputs_raise (test_example.FailureCases.test_bad_inputs_raise) ... ok
+test_unknown_policy_raises (test_example.FailureCases.test_unknown_policy_raises) ... ok
+test_cli_runs_in_fresh_process (test_example.FreshProcessTest.test_cli_runs_in_fresh_process) ... ok
+test_lookup_finds_closest (test_example.NormalAndBoundaryCases.test_lookup_finds_closest) ... ok
+test_lookup_with_nothing_comparable (test_example.NormalAndBoundaryCases.test_lookup_with_nothing_comparable) ... ok
+test_opposite_vectors (test_example.NormalAndBoundaryCases.test_opposite_vectors) ... ok
+test_scale_does_not_matter (test_example.NormalAndBoundaryCases.test_scale_does_not_matter) ... ok
+test_answer (test_example.Question1Predict.test_answer) ... ok
+test_rationale_dot_and_norms (test_example.Question1Predict.test_rationale_dot_and_norms) ... ok
+test_cause_is_zero_norm (test_example.Question2Diagnose.test_cause_is_zero_norm) ... ok
+test_fixed_version_returns_sentinel (test_example.Question2Diagnose.test_fixed_version_returns_sentinel) ... ok
+test_naive_and_fixed_agree_on_normal_input (test_example.Question2Diagnose.test_naive_and_fixed_agree_on_normal_input) ... ok
+test_naive_version_crashes_on_zero_state (test_example.Question2Diagnose.test_naive_version_crashes_on_zero_state) ... ok
+test_raise_stops_the_lookup (test_example.Question3Policy.test_raise_stops_the_lookup) ... ok
+test_score_zero_wrongly_picks_padding (test_example.Question3Policy.test_score_zero_wrongly_picks_padding) ... ok
+test_skip_is_the_default (test_example.Question3Policy.test_skip_is_the_default) ... ok
+test_skip_returns_best_comparable_entry (test_example.Question3Policy.test_skip_returns_best_comparable_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.020s
+
+OK
+exit_code: 0

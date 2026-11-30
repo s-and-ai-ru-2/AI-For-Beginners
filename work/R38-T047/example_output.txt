@@ -1,0 +1,11 @@
+Contract (UNDEFINED sentinel is None):
+  [1,0] vs [1,0]: 1.0
+  [1,0] vs [0,1]: 0.0
+  [0,0] vs [1,0]: None
+
+Q1 predict:  cosine_similarity([3, 4], [4, 3]) = 0.96
+Q2 diagnose: naive version -> ZeroDivisionError: division by zero; fixed version -> None
+Q3 policy:
+        skip: ('opposite', -1.0)
+  score_zero: ('padding', 0.0)
+       raise: ValueError: similarity with 'padding' is undefined (zero vector)

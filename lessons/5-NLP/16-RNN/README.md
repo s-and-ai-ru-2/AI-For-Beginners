@@ -67,6 +67,15 @@ Continue your learning in the following notebooks:
 
 In this unit, we have seen that RNNs can be used for sequence classification, but in fact, they can handle many more tasks, such as text generation, machine translation, and more. We will consider those tasks in the next unit.
 
+### Applied lab: cosine-similarity scenario questions
+
+[R38-T047: cosine-similarity scenario assessment](applied-labs/r38-t047/README.md) has three applied questions about comparing vectors: predict a cosine value, diagnose a crash on the all-zeros initial state S<sub>0</sub>, and choose a policy for zero vectors in a lookup table. Zero-norm vectors return a documented `UNDEFINED` sentinel (`None`).
+
+- **Prerequisites:** Python 3 standard library only.
+- **Run it:** `python3 -m unittest discover -s lessons/5-NLP/16-RNN/applied-labs/r38-t047 -p "test_*.py"`
+- **Fixture:** `[1,0]` vs `[1,0]` gives `1.0`; `[1,0]` vs `[0,1]` gives `0.0`; `[0,0]` vs `[1,0]` gives `None`; `[3,4]` vs `[4,3]` gives `0.96`.
+- **Scope:** the vectors are hand-written fixtures, not trained embeddings or real RNN states. The lab makes no claim about model accuracy.
+
 ## 🚀 Challenge
 
 Read through some literature about LSTMs and consider their applications:
