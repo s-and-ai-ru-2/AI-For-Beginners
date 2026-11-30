@@ -1,0 +1,48 @@
+Task: R38-T031 (Student: Paras Shakya, 2601010446)
+Branch: student/2601010446/R38-T031
+Date: 2026-11-30
+
+1. Tool Versions:
+Python 3.14.7 (v3.14.7:d87b5a2, Oct 21 2026, 12:00:00)
+Git version: git version 2.50.1 (Apple Git-155)
+
+2. Inputs, Expected vs Actual Results:
+Fixture 1:
+  u = [1.0, 0.0], v = [1.0, 0.0]
+  Expected: 1.0
+  Actual: 1.0 (MATCH)
+
+Fixture 2:
+  u = [1.0, 0.0], v = [0.0, 1.0]
+  Expected: 0.0
+  Actual: 0.0 (MATCH)
+
+Fixture 3:
+  u = [0.0, 0.0], v = [1.0, 0.0]
+  Expected: None (UNDEFINED_SENTINEL)
+  Actual: None (MATCH)
+
+Fixture 4:
+  u = [1.0, 0.0], v = [-1.0, 0.0]
+  Expected: -1.0
+  Actual: -1.0 (MATCH)
+
+3. Automated Test Execution:
+Command: python3 -m unittest discover -s lessons/5-NLP/14-Embeddings/applied-labs/r38-t031 -p "test_*.py" -v
+Result:
+test_candidate_lookup_ranking (test_example.TestCosineSimilarity.test_candidate_lookup_ranking) ... ok
+test_collinear_scaled_vectors (test_example.TestCosineSimilarity.test_collinear_scaled_vectors) ... ok
+test_custom_sentinel (test_example.TestCosineSimilarity.test_custom_sentinel) ... ok
+test_dimension_mismatch_raises (test_example.TestCosineSimilarity.test_dimension_mismatch_raises) ... ok
+test_identical_vectors (test_example.TestCosineSimilarity.test_identical_vectors) ... ok
+test_opposite_vectors (test_example.TestCosineSimilarity.test_opposite_vectors) ... ok
+test_orthogonal_vectors (test_example.TestCosineSimilarity.test_orthogonal_vectors) ... ok
+test_zero_vector_sentinel (test_example.TestCosineSimilarity.test_zero_vector_sentinel) ... ok
+
+Ran 8 tests in 0.001s
+Status: PASS (Exit Code: 0)
+
+4. Deliberate Failure Verification:
+Assertion: assertEqual(cosine_similarity([1, 0], [1, 0]), 0.5)
+AssertionError: 1.0 != 0.5
+Status: Exited non-zero (Exit Code: 1) as required.

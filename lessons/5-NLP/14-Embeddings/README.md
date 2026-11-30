@@ -60,6 +60,19 @@ Word2Vec has been used for some interesting applications, including generating s
 
 ## Review & Self Study
 
-Read through this paper on Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## Applied Lab: Cosine-Similarity Lookup (R38-T031)
+
+For a self-contained local example illustrating vector similarity and zero-norm handling without external model downloads, see [Applied Lab: Cosine-Similarity Lookup](applied-labs/r38-t031/README.md).
+
+- **Contract & Fixture**:
+  - `[1, 0]` vs `[1, 0]` $\to 1.0$ (identical vectors)
+  - `[1, 0]` vs `[0, 1]` $\to 0.0$ (orthogonal vectors)
+  - `[0, 0]` vs `[1, 0]` $\to \text{None}$ (zero vector sentinel)
+- **Invocation**:
+  ```bash
+  python3 -m unittest discover -s lessons/5-NLP/14-Embeddings/applied-labs/r38-t031 -p "test_*.py"
+  ```
+*(Note: Uses pure standard library local fixtures; simulation for conceptual understanding).*
 
 ## [Assignment: Notebooks](assignment.md)
+
