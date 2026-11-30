@@ -107,3 +107,11 @@ In this lesson you learned about Transformers and Attention Mechanisms, all esse
 * [A series of blog posts](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) on transformers, explaining the architecture in detail.
 
 ## [Assignment](assignment.md)
+
+## Applied Lab: Cosine Similarity (R38-T057)
+
+This lab demonstrates cosine similarity using small, locally created embedding vectors. It includes a worked calculation, zero-vector handling, dimension validation, and automated regression tests.
+
+[View the R38-T057 lab](applied-labs/r38-t057/README.md)
+
+**Scope:** This is a local mathematical demonstration. It does not generate real embeddings or implement Transformer attention.
