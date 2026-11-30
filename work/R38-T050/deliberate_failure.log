@@ -1,0 +1,15 @@
+Mutation: expect IoU([0,0,2,2], [1,1,3,3]) == 2/7 (wrong; the right answer is 1/7)
+23:        self.assertEqual(iou([0, 0, 2, 2], [1, 1, 3, 3]), Fraction(2, 7))
+FAIL: test_issue_example_is_one_seventh (test_example.ContractTests.test_issue_example_is_one_seventh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cr/fkrh4bjn0xd_4f44q3dt87q00000gn/T/tmp.mxQ5qn9TmX/test_example.py", line 23, in test_issue_example_is_one_seventh
+    self.assertEqual(iou([0, 0, 2, 2], [1, 1, 3, 3]), Fraction(2, 7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Fraction(1, 7) != Fraction(2, 7)
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.029s
+
+FAILED (failures=1)
+exit_code: 1

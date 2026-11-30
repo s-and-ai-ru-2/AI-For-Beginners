@@ -1,0 +1,203 @@
+{
+  "convention": "[x1, y1, x2, y2], area = (x2 - x1) * (y2 - y1)",
+  "cases": [
+    {
+      "case": "issue example: partial overlap",
+      "a": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "b": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "expected": "1/7",
+      "actual": "1/7",
+      "pass": true
+    },
+    {
+      "case": "identical boxes",
+      "a": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "b": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "case": "disjoint boxes (gap)",
+      "a": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "b": [
+        5,
+        5,
+        6,
+        6
+      ],
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "case": "smallest valid: identical 1x1",
+      "a": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "case": "boundary: touching edge",
+      "a": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "b": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "case": "boundary: touching corner",
+      "a": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "b": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "case": "containment: 1x1 inside 2x2",
+      "a": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "1/4",
+      "actual": "1/4",
+      "pass": true
+    },
+    {
+      "case": "inverted x (x2 < x1)",
+      "a": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: a is inverted (x2 < x1 or y2 < y1): [2, 0, 0, 2]",
+      "pass": true
+    },
+    {
+      "case": "inverted y (y2 < y1)",
+      "a": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: a is inverted (x2 < x1 or y2 < y1): [0, 2, 2, 0]",
+      "pass": true
+    },
+    {
+      "case": "zero width",
+      "a": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: a has zero width or height (area 0): [1, 0, 1, 2]",
+      "pass": true
+    },
+    {
+      "case": "zero height",
+      "a": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "b": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: a has zero width or height (area 0): [0, 1, 2, 1]",
+      "pass": true
+    }
+  ]
+}

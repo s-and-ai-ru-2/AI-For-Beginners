@@ -1,0 +1,26 @@
+test_containment (test_example.BoundaryCases.test_containment) ... ok
+test_float_boxes (test_example.BoundaryCases.test_float_boxes) ... ok
+test_iou_is_symmetric (test_example.BoundaryCases.test_iou_is_symmetric) ... ok
+test_negative_coordinates_are_allowed (test_example.BoundaryCases.test_negative_coordinates_are_allowed) ... ok
+test_smallest_valid_box (test_example.BoundaryCases.test_smallest_valid_box) ... ok
+test_tiny_overlap_is_positive (test_example.BoundaryCases.test_tiny_overlap_is_positive) ... ok
+test_touching_corner_is_zero (test_example.BoundaryCases.test_touching_corner_is_zero) ... ok
+test_touching_edge_is_zero (test_example.BoundaryCases.test_touching_edge_is_zero) ... ok
+test_whole_fixture_table (test_example.BoundaryCases.test_whole_fixture_table) ... ok
+test_disjoint_boxes_give_zero (test_example.ContractTests.test_disjoint_boxes_give_zero) ... ok
+test_identical_boxes_give_one (test_example.ContractTests.test_identical_boxes_give_one) ... ok
+test_inverted_boxes_rejected (test_example.ContractTests.test_inverted_boxes_rejected) ... ok
+test_issue_example_is_one_seventh (test_example.ContractTests.test_issue_example_is_one_seventh) ... ok
+test_cli_runs_in_fresh_process (test_example.FreshProcessTest.test_cli_runs_in_fresh_process) ... ok
+test_fixture_invalid_cases (test_example.InvalidCases.test_fixture_invalid_cases) ... ok
+test_invalid_second_box_is_also_checked (test_example.InvalidCases.test_invalid_second_box_is_also_checked) ... ok
+test_wrong_shape_or_type (test_example.InvalidCases.test_wrong_shape_or_type) ... ok
+test_zero_width_or_height_rejected (test_example.InvalidCases.test_zero_width_or_height_rejected) ... ok
+test_convention_matters (test_example.RationaleTests.test_convention_matters) ... ok
+test_parts_of_the_issue_example (test_example.RationaleTests.test_parts_of_the_issue_example) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.026s
+
+OK
+exit_code: 0

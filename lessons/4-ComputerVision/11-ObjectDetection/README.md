@@ -169,6 +169,15 @@ Continue your learning in the following notebooks:
 * [ObjectDetection.ipynb](ObjectDetection.ipynb) - the naive tile-based approach and a simple bounding box regression model in Keras.
 * [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) - implement IoU, non-maximum suppression and Average Precision from scratch, and run a pretrained object detector from `torchvision` on a real image.
 
+### Applied lab: IoU boundary cases
+
+[R38-T050: bounding-box IoU boundary cases](applied-labs/r38-t050/README.md) computes IoU for axis-aligned `[x1, y1, x2, y2]` boxes, using the same convention as the PyTorch notebook (area = (x2−x1)·(y2−y1)). It spells out the boundary decisions: touching boxes give 0, and inverted or zero-area boxes are rejected.
+
+- **Prerequisites:** Python 3 standard library only.
+- **Run it:** `python3 -m unittest discover -s lessons/4-ComputerVision/11-ObjectDetection/applied-labs/r38-t050 -p "test_*.py"`
+- **Fixture:** `[0,0,2,2]` vs `[1,1,3,3]` gives IoU = 1/7; identical boxes give 1; disjoint boxes give 0.
+- **Scope:** the boxes are hand-written fixtures. No detector is run, and the lab makes no claim about model accuracy.
+
 ## Conclusion
 
 In this lesson you took a whirlwind tour of all the various ways that object detection can be accomplished!
