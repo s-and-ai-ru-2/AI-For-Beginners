@@ -53,6 +53,22 @@ Since we need to build a one-to-one correspondence between tokens and classes, w
 
 > *Image from [this blog post](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) by [Andrej Karpathy](http://karpathy.github.io/). NER token classification models correspond to the right-most network architecture on this picture.*
 
+## Applied lab — Token-budget preflight
+
+Read the [lab guide](applied-labs/r38-t041/README.md). The NER lesson uses tokens as the units to label. This lab shows how a preflight check can track which tokens would reach a later step. Splitting on whitespace is a teaching approximation. A real model may split words into subwords, handle punctuation separately, and add special tokens.
+
+From the repository root, run the example with Python 3.
+
+```bash
+python3 lessons/5-NLP/19-NER/applied-labs/r38-t041/example.py
+```
+
+Expected output
+
+```json
+{"budget":3,"tokens":["one","two","three","four"],"retained":["one","two","three"],"removed":["four"],"removed_count":1,"truncated":true}
+```
+
 ## Training NER models
 
 Since a NER model is essentially a token classification model, we can use RNNs that we are already familiar with for this task. In this case, each block of recurrent network will return the token ID. The following example notebook shows how to train LSTM for token classification.
