@@ -1,0 +1,8 @@
+Synthetic grayscale batch, shape convention (N, H, W):
+  input:  [[[0, 255], [128, 64]]]  shape=(1, 2, 2)
+  output: [[[0.0, 1.0], [0.502, 0.251]]]  shape=(1, 2, 2)
+
+Rejected inputs:
+  negative pixel: ValueError: pixel at (0, 0, 0) is -1, outside 0..255
+  pixel > 255: ValueError: pixel at (0, 0, 1) is 256, outside 0..255
+  ragged rows: ValueError: image 0 row 1 does not have W=2 pixels

@@ -88,6 +88,15 @@ In our [OpenCV Notebook](OpenCV.ipynb), we give some examples of when computer v
 
 Let's do some experiments with OpenCV by exploring [OpenCV Notebook](OpenCV.ipynb)
 
+### Applied lab: tensor-shape contract
+
+[R38-T049: tensor-shape contract](applied-labs/r38-t049/README.md) validates a small grayscale image batch of shape (N, H, W) with rows first, rejects pixels outside 0..255, and normalizes the values to 0..1 without changing the shape.
+
+- **Prerequisites:** Python 3 standard library only (no OpenCV or NumPy).
+- **Run it:** `python3 -m unittest discover -s lessons/4-ComputerVision/06-IntroCV/applied-labs/r38-t049 -p "test_*.py"`
+- **Fixture:** the batch `[[[0,255],[128,64]]]` keeps shape `(1,2,2)`; 0→0 and 255→1; negative pixels and pixels above 255 are rejected.
+- **Scope:** the pixels are synthetic, and the lab covers grayscale only. It verifies preprocessing, **not model quality**.
+
 ## Conclusion
 
 Sometimes, relatively complex tasks such as movement detection or fingertip detection can be solved purely by computer vision. Thus, it is very helpful to know the basic techniques of computer vision, and what libraries like OpenCV can do.

@@ -1,0 +1,22 @@
+test_middle_values_are_divided_by_255 (test_example.ContractTests.test_middle_values_are_divided_by_255) ... ok
+test_negative_pixel_rejected (test_example.ContractTests.test_negative_pixel_rejected) ... ok
+test_pixel_above_255_rejected (test_example.ContractTests.test_pixel_above_255_rejected) ... ok
+test_shape_is_unchanged (test_example.ContractTests.test_shape_is_unchanged) ... ok
+test_zero_maps_to_zero_and_255_to_one (test_example.ContractTests.test_zero_maps_to_zero_and_255_to_one) ... ok
+test_bad_pixel_values (test_example.FailureCases.test_bad_pixel_values) ... ok
+test_bad_shapes (test_example.FailureCases.test_bad_shapes) ... ok
+test_error_names_the_bad_pixel_position (test_example.FailureCases.test_error_names_the_bad_pixel_position) ... ok
+test_cli_runs_in_fresh_process (test_example.FreshProcessTest.test_cli_runs_in_fresh_process) ... ok
+test_all_outputs_in_unit_range (test_example.NormalAndBoundaryCases.test_all_outputs_in_unit_range) ... ok
+test_exact_limits_accepted (test_example.NormalAndBoundaryCases.test_exact_limits_accepted) ... ok
+test_float_pixels_accepted (test_example.NormalAndBoundaryCases.test_float_pixels_accepted) ... ok
+test_height_is_rows_width_is_columns (test_example.NormalAndBoundaryCases.test_height_is_rows_width_is_columns) ... ok
+test_input_is_not_modified (test_example.NormalAndBoundaryCases.test_input_is_not_modified) ... ok
+test_multi_image_batch_keeps_shape (test_example.NormalAndBoundaryCases.test_multi_image_batch_keeps_shape) ... ok
+test_smallest_batch_1x1x1 (test_example.NormalAndBoundaryCases.test_smallest_batch_1x1x1) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.018s
+
+OK
+exit_code: 0

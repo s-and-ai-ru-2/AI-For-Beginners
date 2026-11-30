@@ -1,0 +1,15 @@
+Mutation: expect pixel 255 to normalize to 0.5 (wrong; the right answer is 1.0)
+32:        self.assertEqual(self.out[0][0][1], 0.5)
+FAIL: test_zero_maps_to_zero_and_255_to_one (test_example.ContractTests.test_zero_maps_to_zero_and_255_to_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cr/fkrh4bjn0xd_4f44q3dt87q00000gn/T/tmp.ezgMh5ZD3a/test_example.py", line 32, in test_zero_maps_to_zero_and_255_to_one
+    self.assertEqual(self.out[0][0][1], 0.5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.5
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.021s
+
+FAILED (failures=1)
+exit_code: 1

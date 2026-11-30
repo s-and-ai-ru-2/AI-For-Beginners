@@ -1,0 +1,108 @@
+{
+  "input": [
+    [
+      [
+        0,
+        255
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  ],
+  "output": [
+    [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5019607843137255,
+        0.25098039215686274
+      ]
+    ]
+  ],
+  "checks": [
+    {
+      "check": "input shape",
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "actual": [
+        1,
+        2,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "check": "output shape",
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "actual": [
+        1,
+        2,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "check": "0 -> 0",
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "check": "255 -> 1",
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass": true
+    },
+    {
+      "check": "128 -> 128/255",
+      "expected": 0.5019607843137255,
+      "actual": 0.5019607843137255,
+      "pass": true
+    },
+    {
+      "check": "64 -> 64/255",
+      "expected": 0.25098039215686274,
+      "actual": 0.25098039215686274,
+      "pass": true
+    },
+    {
+      "check": "negative pixel",
+      "input": [
+        [
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: pixel at (0, 0, 0) is -1, outside 0..255",
+      "pass": true
+    },
+    {
+      "check": "pixel > 255",
+      "input": [
+        [
+          [
+            0,
+            256
+          ]
+        ]
+      ],
+      "expected": "ValueError",
+      "actual": "ValueError: pixel at (0, 0, 1) is 256, outside 0..255",
+      "pass": true
+    }
+  ]
+}
