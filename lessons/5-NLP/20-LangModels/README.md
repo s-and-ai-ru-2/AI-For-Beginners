@@ -50,4 +50,20 @@ Continue your learning in the following notebooks:
 
 New general pre-trained language models do not only model language structure, but also contain vast amount of natural language. Thus, they can be effectively used to solve some NLP tasks in zero-shop or few-shot settings.
 
+## Applied Lab: Prompt-Template Escaping (R38-T035)
+
+For a self-contained local example illustrating safe prompt template rendering, key validation, literal brace preservation, and refactoring equivalence, see [Applied Lab: Prompt-Template Escaping](applied-labs/r38-t035/README.md).
+
+- **Contract & Fixture**:
+  - Template `Hello {name}, welcome to {topic}.` with `name` and `topic` renders supplied values.
+  - Missing variable `'topic'` fails with `MissingVariableError`.
+  - Inner braces inside user values (e.g. `{admin=true}`) remain strictly literal.
+  - Refactored architecture proven equivalent to baseline.
+- **Invocation**:
+  ```bash
+  python3 -m unittest discover -s lessons/5-NLP/20-LangModels/applied-labs/r38-t035 -p "test_*.py"
+  ```
+*(Note: Pure Python standard library example; simulation for conceptual understanding).*
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/40)
+

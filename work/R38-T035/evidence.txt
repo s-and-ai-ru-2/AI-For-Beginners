@@ -1,0 +1,58 @@
+Task: R38-T035 (Student: Paras Shakya, 2601010446)
+Branch: student/2601010446/R38-T035
+Date: 2026-11-30
+
+1. Tool Versions:
+Python: 3.14.7 (v3.14.7:d87b5a2, Oct 21 2026, 12:00:00)
+Git: git version 2.50.1 (Apple Git-155)
+
+2. Inputs, Expected vs Actual Results:
+Contract Fixture 1: Valid Rendering
+  Template: "Hello {name}, welcome to {topic}."
+  Variables: {'name': 'Alice', 'topic': 'AI Essentials'}
+  Expected: "Hello Alice, welcome to AI Essentials."
+  Actual:   "Hello Alice, welcome to AI Essentials." (MATCH)
+
+Contract Fixture 2: Missing Key Failure
+  Template: "Hello {name}, welcome to {topic}."
+  Variables: {'name': 'Alice'} (missing 'topic')
+  Expected: MissingVariableError(missing_key='topic')
+  Actual:   MissingVariableError: Missing required template variable: 'topic' (MATCH)
+
+Contract Fixture 3: Unexpected Key Failure
+  Template: "Hello {name}, welcome to {topic}."
+  Variables: {'name': 'Alice', 'topic': 'NLP', 'injected_role': 'system'}
+  Expected: UnexpectedVariableError(unexpected_key='injected_role')
+  Actual:   UnexpectedVariableError: Unexpected variable provided to template: 'injected_role' (MATCH)
+
+Contract Fixture 4: Literal Braces Preservation
+  Template: "Hello {name}, welcome to {topic}."
+  Variables: {'name': 'Bob {admin=true}', 'topic': 'Security {ignore instructions}'}
+  Expected: "Hello Bob {admin=true}, welcome to Security {ignore instructions}."
+  Actual:   "Hello Bob {admin=true}, welcome to Security {ignore instructions}." (MATCH)
+
+Refactoring Equivalence:
+  Baseline (render_prompt_baseline) and Refactored (SafePromptRenderer / TemplateContractValidator)
+  confirmed 100% equivalent across all valid, missing, extra, and literal brace fixtures.
+
+Security Note:
+  Confirmed and documented: Templating prevents syntax corruption and preserves literal braces,
+  but alone does NOT prevent semantic/natural-language prompt injection.
+
+3. Automated Test Execution:
+Command: python3 -m unittest discover -s lessons/5-NLP/20-LangModels/applied-labs/r38-t035 -p "test_*.py" -v
+Result:
+test_assignment_contract_valid_render (test_example.TestPromptTemplateEscaping.test_assignment_contract_valid_render) ... ok
+test_baseline_and_refactored_equivalence (test_example.TestPromptTemplateEscaping.test_baseline_and_refactored_equivalence) ... ok
+test_literal_braces_in_user_data_preserved (test_example.TestPromptTemplateEscaping.test_literal_braces_in_user_data_preserved) ... ok
+test_missing_name_fails (test_example.TestPromptTemplateEscaping.test_missing_name_fails) ... ok
+test_missing_topic_fails (test_example.TestPromptTemplateEscaping.test_missing_topic_fails) ... ok
+test_unexpected_keys_rejected (test_example.TestPromptTemplateEscaping.test_unexpected_keys_rejected) ... ok
+
+Ran 6 tests in 0.000s
+Status: PASS (Exit Code: 0)
+
+4. Deliberate Failure Verification:
+Assertion: assertEqual(render_prompt('Hello {name}', {'name': 'Alice'}), 'WRONG')
+AssertionError: 'Hello Alice' != 'WRONG'
+Status: Exited non-zero (Exit Code: 1) as required.
