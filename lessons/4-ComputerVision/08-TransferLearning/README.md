@@ -75,3 +75,32 @@ Read through [TrainingTricks.md](TrainingTricks.md) to deepen your knowledge of 
 ## [Assignment](lab/README.md)
 
 In this lab, we will use real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset with 35 breeds of cats and dogs, and we will build a transfer learning classifier.
+
+
+## Applied Lab: Training-Only Imputation
+
+This local applied lab demonstrates how to calculate a mean using training observations and reuse the stored value to transform validation observations without refitting.
+
+**Fixture and expected output:**
+
+- Training data: `[2, None, 4]`
+- Learned training mean: `3.0`
+- Validation data: `[100, None]`
+- Transformed validation data: `[100, 3.0]`
+
+**Topics covered:**
+- Fit/transform separation
+- Missing-value mean imputation
+- Data leakage prevention
+- All-missing training input rejection
+- Applied scenario questions
+
+[Open the R38-T060 Applied Lab](applied-labs/r38-t060/README.md)
+
+**Run the example:**
+
+```bash
+python3 lessons/4-ComputerVision/08-TransferLearning/applied-labs/r38-t060/example.py
+```
+
+**Scope and limitations:** This is a local simulation using synthetic Python lists. It demonstrates preprocessing concepts only; it does not train or evaluate a transfer-learning model.
