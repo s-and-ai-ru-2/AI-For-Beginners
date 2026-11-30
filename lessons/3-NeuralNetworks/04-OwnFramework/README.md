@@ -27,6 +27,22 @@ In the definition of *f* above, *w* and *b* are called **parameters** &theta;=�
 
 > ✅ **The goal of neural network training is to minimize the error by varying parameters &theta;**
 
+## Applied lab — Single perceptron update
+
+Read the [lab guide](applied-labs/r38-t045/README.md). The neural networks lesson builds on the perceptron as a binary classifier. This lab runs one update using a local adapter that provides a fixed training record. The mock demonstrates how to supply data through a callable. It provides no evidence about a remote service’s schema, authentication, latency, or reliability.
+
+From the repository root, run the example with Python 3.
+
+```bash
+python3 lessons/3-NeuralNetworks/04-OwnFramework/applied-labs/r38-t045/example.py
+```
+
+Expected output
+
+```json
+{"score":0,"prediction":0,"weights":[1,2],"bias":1}
+```
+
 ## Gradient Descent Optimization
 
 There is a well-known method of function optimization called **gradient descent**. The idea is that we can compute a derivative (in multi-dimensional case called **gradient**) of loss function with respect to parameters, and vary parameters in such a way that the error would decrease. This can be formalized as follows:
