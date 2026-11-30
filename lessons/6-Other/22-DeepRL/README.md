@@ -13,6 +13,22 @@ Based on the reward function, we should be able to adjust our behavior and impro
 
 During RL, we typically perform many experiments. During each experiment, we need to balance between following the optimal strategy that we have learned so far (**exploitation**) and exploring new possible states (**exploration**).
 
+## Applied lab — Finite-state reward trace
+
+Read the [lab guide](applied-labs/r38-t043/README.md). The reinforcement learning lesson introduces environments, rewards, and episodes. This deterministic simulation traces a short episode driven by a fixed action sequence. It provides no learning algorithm or trained policy.
+
+From the repository root, run the example with Python 3.
+
+```bash
+python3 lessons/6-Other/22-DeepRL/applied-labs/r38-t043/example.py
+```
+
+Expected output
+
+```json
+{"steps":[{"from":0,"action":"right","to":1,"reward":0},{"from":1,"action":"right","to":2,"reward":1}],"final_state":2,"total_reward":1,"stop":"terminal"}
+```
+
 ## OpenAI Gym
 
 A great tool for RL is the [OpenAI Gym](https://gym.openai.com/) - a **simulation environment**, which can simulate many different environments starting from Atari games, to the physics behind pole balancing. It is one of the most popular simulation environments for training reinforcement learning algorithms, and is maintained by [OpenAI](https://openai.com/).
