@@ -91,3 +91,17 @@ In this lesson, we have implemented a perceptron for binary classification task,
 
 * [Instructions](lab/README.md)
 * [Notebook](lab/PerceptronMultiClass.ipynb)
+
+## Applied Lab: Single Perceptron Update
+
+This lab demonstrates one perceptron prediction and weight update using a two-dimensional input. It also covers invalid input handling and recovery with valid input.
+
+**Topics covered:**
+- Weighted score and prediction
+- Zero-score tie rule
+- Weight and bias updates
+- Invalid input handling and recovery
+
+[Open the R38-T058 Applied Lab](applied-labs/r38-t058/README.md)
+
+**Scope:** This is a simplified educational example of one perceptron update, not a complete neural network training implementation.
