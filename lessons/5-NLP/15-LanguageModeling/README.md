@@ -41,3 +41,9 @@ In the previous lesson we have seen that words embeddings work like magic! Now w
 ## 🚀 [Assignment: Train Skip-Gram Model](lab/README.md)
 
 In the lab, we challenge you to modify the code from this lesson to train skip-gram model instead of CBoW. [Read the details](lab/README.md)
+
+## Applied Lab: Cosine Similarity Lookup — Failure & Recovery
+
+This local lab demonstrates cosine similarity between vectors, handling invalid inputs, recovering from errors, and safely handling zero vectors.
+
+[Open R38-T037 Lab](applied-labs/r38-t037/README.md)
