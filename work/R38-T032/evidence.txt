@@ -1,0 +1,45 @@
+Task: R38-T032 (Student: Paras Shakya, 2601010446)
+Branch: student/2601010446/R38-T032
+Date: 2026-11-30
+
+1. Tool Versions:
+Python: 3.14.7 (v3.14.7:d87b5a2, Oct 21 2026, 12:00:00)
+Git: git version 2.50.1 (Apple Git-155)
+
+2. Inputs, Expected vs Actual Results:
+Contract Fixture:
+  Weights: [0.0, 0.0]
+  Bias: 0.0
+  Input: [1.0, 2.0]
+  Target: 1
+  Learning Rate: 1.0
+
+  Linear score: z = 0.0 * 1.0 + 0.0 * 2.0 + 0.0 = 0.0
+  Zero-score tie rule (z <= 0 -> class 0):
+    Initial Prediction: 0
+    Error: target - prediction = 1 - 0 = 1
+  Parameter updates:
+    Updated Weights: [0.0 + 1.0*1*1.0, 0.0 + 1.0*1*2.0] = [1.0, 2.0]
+    Updated Bias: 0.0 + 1.0*1 = 1.0
+  Actual Result:
+    Weights: [1.0, 2.0] (MATCH)
+    Bias: 1.0 (MATCH)
+
+3. Automated Test Execution:
+Command: python3 -m unittest discover -s lessons/3-NeuralNetworks/04-OwnFramework/applied-labs/r38-t032 -p "test_*.py" -v
+Result:
+test_assignment_contract_fixture (test_example.TestPerceptronStep.test_assignment_contract_fixture) ... ok
+test_correct_prediction_no_update (test_example.TestPerceptronStep.test_correct_prediction_no_update) ... ok
+test_dimension_mismatch_raises (test_example.TestPerceptronStep.test_dimension_mismatch_raises) ... ok
+test_invalid_learning_rate_raises (test_example.TestPerceptronStep.test_invalid_learning_rate_raises) ... ok
+test_invalid_target_raises (test_example.TestPerceptronStep.test_invalid_target_raises) ... ok
+test_negative_update_step (test_example.TestPerceptronStep.test_negative_update_step) ... ok
+test_zero_score_tie_rule_boundary (test_example.TestPerceptronStep.test_zero_score_tie_rule_boundary) ... ok
+
+Ran 7 tests in 0.000s
+Status: PASS (Exit Code: 0)
+
+4. Deliberate Failure Verification:
+Assertion: assertEqual(new_state.weights, [99.0, 99.0])
+AssertionError: Lists differ: [1.0, 2.0] != [99.0, 99.0]
+Status: Exited non-zero (Exit Code: 1) as required.

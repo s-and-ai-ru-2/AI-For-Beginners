@@ -78,7 +78,22 @@ Proceed to the [OwnFramework](OwnFramework.ipynb) notebook and work through it.
 
 Backpropagation is a common algorithm used in AI and ML, worth studying [in more detail](https://wikipedia.org/wiki/Backpropagation)
 
+## Applied Lab: Single Perceptron Update (R38-T032)
+
+For a self-contained local example illustrating a single perceptron prediction and update step with a zero-score tie rule, see [Applied Lab: Single Perceptron Update](applied-labs/r38-t032/README.md).
+
+- **Contract & Fixture**:
+  - Initial weights: `[0, 0]`, bias: `0.0`, input: `[1, 2]`, target: `1`
+  - Zero-score tie rule: $z = 0 \implies \hat{y} = 0$
+  - Learning rate $\eta = 1.0 \implies$ updated weights `[1, 2]`, updated bias `1.0`
+- **Invocation**:
+  ```bash
+  python3 -m unittest discover -s lessons/3-NeuralNetworks/04-OwnFramework/applied-labs/r38-t032 -p "test_*.py"
+  ```
+*(Note: Pure Python standard library example; simulation for conceptual understanding).*
+
 ## [Assignment](lab/README.md)
+
 
 In this lab, you are asked to use the framework you constructed in this lesson to solve MNIST handwritten digit classification.
 
