@@ -8,15 +8,11 @@ The main idea behind language modeling is training them on unlabeled datasets in
 
 ## Training Embeddings
 
-In our previous examples, we used pre-trained semantic embeddings, but it is interesting to see how those embeddings can be trained. There are several possible ideas the can be used:
+## Applied Lab: Cosine Similarity
 
-* **N-Gram** language modeling, when we predict a token by looking at N previous tokens (N-gram)
-* **Continuous Bag-of-Words** (CBoW), when we predict the middle token $W_0$ in a token sequence $W_{-N}$, ..., $W_N$.
-* **Skip-gram**, where we predict a set of neighboring tokens {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} from the middle token $W_0$.
+In this lab, we compare local embedding vectors using cosine similarity, handle zero vectors, and refactor the implementation while checking equivalence.
 
-![image from paper on converting words to vectors](../14-Embeddings/images/example-algorithms-for-converting-words-to-vectors.png)
-
-> Image from [this paper](https://arxiv.org/pdf/1301.3781.pdf)
+[Open the Cosine Similarity Lab](applied-labs/r38-t056/README.md)
 
 ## ✍️ Example Notebooks: Training CBoW model
 
