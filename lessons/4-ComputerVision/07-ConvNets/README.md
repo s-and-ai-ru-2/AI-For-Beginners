@@ -41,6 +41,22 @@ Let's continue exploring how convolutional neural networks work, and how we can 
 * [Convolutional Neural Networks - PyTorch](ConvNetsPyTorch.ipynb)
 * [Convolutional Neural Networks - TensorFlow](ConvNetsTF.ipynb)
 
+## Applied lab — Capability negotiation
+
+Read the [lab guide](applied-labs/r38-t042/README.md). The ConvNets lesson compares model architectures and their capabilities. This standalone simulation uses capability sets to illustrate how a client chooses among features offered by a server before dispatch. The sets are fixed local data, and the example sends no network requests or model calls.
+
+From the repository root, run the example with Python 3.
+
+```bash
+python3 lessons/4-ComputerVision/07-ConvNets/applied-labs/r38-t042/example.py
+```
+
+Expected output
+
+```json
+{"negotiated":["tools"],"dispatched":["tools"],"error":"capability was not negotiated: resources"}
+```
+
 ## Pyramid Architecture
 
 Most of the CNNs used for image processing follow a so-called pyramid architecture. The first convolutional layer applied to the original images typically has a relatively low number of filters (8-16), which correspond to different pixel combinations, such as horizontal/vertical lines of strokes. At the next level, we reduce the spatial dimension of the network, and increase the number of filters, which corresponds to more possible combinations of simple features. With each layer, as we move towards the final classifier, spatial dimensions of the image decrease, and the number of filters grow.
