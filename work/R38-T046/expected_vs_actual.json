@@ -1,0 +1,95 @@
+{
+  "contract": [
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass": true
+    },
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "experiment": {
+    "seed": 46,
+    "dims": [
+      2,
+      16,
+      128
+    ],
+    "table_size": 8,
+    "queries": 5,
+    "rows": [
+      {
+        "dim": 2,
+        "entries": 8,
+        "queries": 5,
+        "top1_agreement": 1.0,
+        "max_abs_score_diff": 0.0,
+        "mults_direct": 320,
+        "mults_prenormalized": 132
+      },
+      {
+        "dim": 16,
+        "entries": 8,
+        "queries": 5,
+        "top1_agreement": 1.0,
+        "max_abs_score_diff": 1.1102230246251565e-16,
+        "mults_direct": 2000,
+        "mults_prenormalized": 1056
+      },
+      {
+        "dim": 128,
+        "entries": 8,
+        "queries": 5,
+        "top1_agreement": 1.0,
+        "max_abs_score_diff": 0.0,
+        "mults_direct": 15440,
+        "mults_prenormalized": 8448
+      }
+    ]
+  }
+}

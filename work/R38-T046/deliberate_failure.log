@@ -1,0 +1,15 @@
+Mutation: expect [1,0] vs [0,1] == 1.0 (wrong; the right answer is 0.0)
+26:        self.assertEqual(cosine_similarity([1, 0], [0, 1]), 1.0)
+FAIL: test_orthogonal_vectors_give_zero (test_example.ContractTests.test_orthogonal_vectors_give_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cr/fkrh4bjn0xd_4f44q3dt87q00000gn/T/tmp.0jXtxABM9y/test_example.py", line 26, in test_orthogonal_vectors_give_zero
+    self.assertEqual(cosine_similarity([1, 0], [0, 1]), 1.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 1.0
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.045s
+
+FAILED (failures=1)
+exit_code: 1

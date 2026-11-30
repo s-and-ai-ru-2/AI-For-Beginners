@@ -1,0 +1,10 @@
+Contract (UNDEFINED sentinel is None):
+  [1,0] vs [1,0]: 1.0
+  [1,0] vs [0,1]: 0.0
+  [0,0] vs [1,0]: None
+
+Evaluation experiment (synthetic seeded vectors, seed=46):
+   dim top1_agree   max_diff  mults_direct  mults_prenorm
+     2       1.00    0.0e+00           320            132
+    16       1.00    1.1e-16          2000           1056
+   128       1.00    0.0e+00         15440           8448

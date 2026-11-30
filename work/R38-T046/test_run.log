@@ -1,0 +1,27 @@
+test_identical_vectors_give_one (test_example.ContractTests.test_identical_vectors_give_one) ... ok
+test_orthogonal_vectors_give_zero (test_example.ContractTests.test_orthogonal_vectors_give_zero) ... ok
+test_zero_vector_returns_sentinel (test_example.ContractTests.test_zero_vector_returns_sentinel) ... ok
+test_both_strategies_agree (test_example.ExperimentTests.test_both_strategies_agree) ... ok
+test_experiment_is_deterministic (test_example.ExperimentTests.test_experiment_is_deterministic) ... ok
+test_operation_counts (test_example.ExperimentTests.test_operation_counts) ... ok
+test_three_configurations (test_example.ExperimentTests.test_three_configurations) ... ok
+test_tradeoff_prenormalizing_loses_for_one_large_query (test_example.ExperimentTests.test_tradeoff_prenormalizing_loses_for_one_large_query) ... ok
+test_tradeoff_prenormalizing_wins_for_a_batch (test_example.ExperimentTests.test_tradeoff_prenormalizing_wins_for_a_batch) ... ok
+test_empty_vector (test_example.FailureCases.test_empty_vector) ... ok
+test_length_mismatch (test_example.FailureCases.test_length_mismatch) ... ok
+test_non_finite_values (test_example.FailureCases.test_non_finite_values) ... ok
+test_non_numeric_values (test_example.FailureCases.test_non_numeric_values) ... ok
+test_cli_runs_in_fresh_process (test_example.FreshProcessTest.test_cli_runs_in_fresh_process) ... ok
+test_45_degrees (test_example.NormalCases.test_45_degrees) ... ok
+test_lookup_picks_closest_direction (test_example.NormalCases.test_lookup_picks_closest_direction) ... ok
+test_lookup_skips_zero_entries_and_handles_zero_query (test_example.NormalCases.test_lookup_skips_zero_entries_and_handles_zero_query) ... ok
+test_normalize_gives_unit_length (test_example.NormalCases.test_normalize_gives_unit_length) ... ok
+test_opposite_vectors_give_minus_one (test_example.NormalCases.test_opposite_vectors_give_minus_one) ... ok
+test_result_stays_in_range (test_example.NormalCases.test_result_stays_in_range) ... ok
+test_scale_does_not_matter (test_example.NormalCases.test_scale_does_not_matter) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.048s
+
+OK
+exit_code: 0

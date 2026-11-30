@@ -63,6 +63,15 @@ Continue your learning in the following notebooks:
 * [RNNs with PyTorch](RNNPyTorch.ipynb)
 * [RNNs with TensorFlow](RNNTF.ipynb)
 
+### Applied lab: cosine-similarity lookup
+
+[R38-T046: cosine-similarity lookup](applied-labs/r38-t046/README.md) compares small embedding-style vectors by direction, using cosine similarity. It returns a documented `UNDEFINED` sentinel (`None`) for zero vectors, and it compares a direct lookup with a normalize-once lookup at three vector sizes.
+
+- **Prerequisites:** Python 3 standard library only.
+- **Run it:** `python3 -m unittest discover -s lessons/5-NLP/16-RNN/applied-labs/r38-t046 -p "test_*.py"`
+- **Fixture:** `[1,0]` vs `[1,0]` gives `1.0`; `[1,0]` vs `[0,1]` gives `0.0`; `[0,0]` vs `[1,0]` gives `None`.
+- **Scope:** the vectors are hand-written or seeded synthetic data, not trained embeddings or real RNN states. The lab makes no claim about model accuracy.
+
 ## Conclusion
 
 In this unit, we have seen that RNNs can be used for sequence classification, but in fact, they can handle many more tasks, such as text generation, machine translation, and more. We will consider those tasks in the next unit.
