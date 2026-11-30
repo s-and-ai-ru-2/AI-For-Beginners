@@ -64,3 +64,30 @@ In this section we will learn about:
 * [Recurrent Neural Networks](16-RNN/README.md)
 * [Generative Networks](17-GenerativeNetworks/README.md)
 * [Transformers](18-Transformers/README.md)
+
+
+
+
+## Applied Lab: Token Budget Preflight
+
+This local example demonstrates whitespace tokenization, checking a
+token budget, reporting truncation, and handling boundary cases.
+
+It uses a whitespace tokenizer as a teaching approximation, not a
+real language-model tokenizer. No model or external service is used.
+
+[Open R38-T036: Token Budget Preflight](13-TextRep/applied-labs/r38-t036/README.md)
+
+### Example input
+
+Text: `one two three four`
+
+Budget: `3`
+
+### Expected output
+
+```text
+Input: one two three four
+Budget: 3
+Retained tokens: ['one', 'two', 'three']
+Truncated count: 1...
