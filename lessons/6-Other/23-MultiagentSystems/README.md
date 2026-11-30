@@ -149,4 +149,20 @@ Take this lesson to the real world and try to conceptualize a multi-agent system
 
 Review the use of this type of system in industry. Pick a domain such as manufacturing or the video game industry and discover how multi-agent systems can be used to solve unique problems.
 
+## Applied Lab: Dependency-Plan Validation & State Trace (R38-T034)
+
+For a self-contained local example illustrating task dependency validation, cycle detection, and step-invariant tracing for multi-agent workflows, see [Applied Lab: Dependency-Plan Validation](applied-labs/r38-t034/README.md).
+
+- **Contract & Fixture**:
+  - Linear plan `A: [], B: [A], C: [B]` $\implies$ order `['A', 'B', 'C']`
+  - Circular plan `A -> B -> A` $\implies$ rejected via `CycleDetectedError`
+  - Unknown prerequisite $\implies$ reported via `MissingDependencyError(task_id)`
+  - Step-by-step intermediate state tracing verifying prerequisite invariants.
+- **Invocation**:
+  ```bash
+  python3 -m unittest discover -s lessons/6-Other/23-MultiagentSystems/applied-labs/r38-t034 -p "test_*.py"
+  ```
+*(Note: Pure Python standard library example; simulation for conceptual understanding).*
+
 ## [NetLogo Assignment](assignment.md)
+

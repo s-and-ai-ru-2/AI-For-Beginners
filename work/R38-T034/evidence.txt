@@ -1,0 +1,46 @@
+Task: R38-T034 (Student: Paras Shakya, 2601010446)
+Branch: student/2601010446/R38-T034
+Date: 2026-11-30
+
+1. Tool Versions:
+Python: 3.14.7 (v3.14.7:d87b5a2, Oct 21 2026, 12:00:00)
+Git: git version 2.50.1 (Apple Git-155)
+
+2. Inputs, Expected vs Actual Results:
+Contract Fixture 1: Valid DAG
+  Plan: {'A': [], 'B': ['A'], 'C': ['B']}
+  Expected Order: ['A', 'B', 'C']
+  Actual Order:   ['A', 'B', 'C'] (MATCH)
+  Invariant verification: True (MATCH)
+  Intermediate State Traces:
+    Step 1: Scheduled 'A', accumulated=['A'], remaining_in_degrees={'A': 0, 'B': 0, 'C': 1}
+    Step 2: Scheduled 'B', accumulated=['A', 'B'], remaining_in_degrees={'A': 0, 'B': 0, 'C': 0}
+    Step 3: Scheduled 'C', accumulated=['A', 'B', 'C'], remaining_in_degrees={'A': 0, 'B': 0, 'C': 0}
+
+Contract Fixture 2: Cycle Detection
+  Plan: {'A': ['B'], 'B': ['A']}
+  Expected: CycleDetectedError
+  Actual: CycleDetectedError: Cycle detected; tasks could not be resolved: ['A', 'B'] (MATCH)
+
+Contract Fixture 3: Missing Prerequisite
+  Plan: {'A': [], 'B': ['MISSING_DEP_Z']}
+  Expected: MissingDependencyError with task_id='B' and missing_dependency='MISSING_DEP_Z'
+  Actual: MissingDependencyError: Task 'B' specifies unknown dependency 'MISSING_DEP_Z' (MATCH)
+
+3. Automated Test Execution:
+Command: python3 -m unittest discover -s lessons/6-Other/23-MultiagentSystems/applied-labs/r38-t034 -p "test_*.py" -v
+Result:
+test_assignment_contract_fixture (test_example.TestDependencyPlanValidation.test_assignment_contract_fixture) ... ok
+test_cycle_rejection (test_example.TestDependencyPlanValidation.test_cycle_rejection) ... ok
+test_empty_plan (test_example.TestDependencyPlanValidation.test_empty_plan) ... ok
+test_self_cycle_rejection (test_example.TestDependencyPlanValidation.test_self_cycle_rejection) ... ok
+test_step_trace_invariant_diamond_dag (test_example.TestDependencyPlanValidation.test_step_trace_invariant_diamond_dag) ... ok
+test_unknown_dependency_reported_by_task_id (test_example.TestDependencyPlanValidation.test_unknown_dependency_reported_by_task_id) ... ok
+
+Ran 6 tests in 0.000s
+Status: PASS (Exit Code: 0)
+
+4. Deliberate Failure Verification:
+Assertion: assertEqual(res.order, ['C', 'B', 'A'])
+AssertionError: Lists differ: ['A', 'B', 'C'] != ['C', 'B', 'A']
+Status: Exited non-zero (Exit Code: 1) as required.
